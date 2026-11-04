@@ -15,31 +15,12 @@ import {
   OuterWrapper,
   InnerWrapper,
 } from "../../components/layout/ScreenScrollKeyboard";
+import { connectedFirebaseProjectId } from "../../../services/firebase/config";
+import { formatOtaTimestamp } from "../../../utils/otaDebug";
 
 const TOGGLE_WIDTH = 327;
 const TOGGLE_HEIGHT = 56;
 const SLIDER_WIDTH = TOGGLE_WIDTH / 2;
-
-// Internal/QA marker — shows when the JS bundle currently running was last
-// published via OTA, so we can confirm an `eas update` actually reached a
-// device without needing a build. Updates.createdAt is null when running the
-// embedded bundle (no OTA applied yet, e.g. fresh install or local dev), so
-// there's nothing to show in that case.
-const formatOtaTimestamp = (date) => {
-  if (!date) return null;
-  try {
-    return new Intl.DateTimeFormat("en-NZ", {
-      timeZone: "Pacific/Auckland",
-      day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(date);
-  } catch {
-    return date.toISOString();
-  }
-};
 
 const LoginEntry = ({ navigation }) => {
   const [userType, setUserType] = useState("worker");
@@ -161,6 +142,7 @@ const LoginEntry = ({ navigation }) => {
               {otaTimestamp ? (
                 <Text style={styles.otaDebugText}>Last OTA update: {otaTimestamp} NZ</Text>
               ) : null}
+              <Text style={styles.otaDebugText}>Connected: {connectedFirebaseProjectId}</Text>
             </View>
           </View>
         </View>

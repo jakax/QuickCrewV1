@@ -15,10 +15,12 @@ import { LinearGradient } from "expo-linear-gradient";
 import { signOut } from "firebase/auth";
 import { useNavigation } from "@react-navigation/native";
 
-import { auth } from "../../../services/firebase/config";
+import * as Updates from "expo-updates";
+import { auth, connectedFirebaseProjectId } from "../../../services/firebase/config";
 import { useConfirm } from "../../../app/providers/ConfirmProvider";
 import { routeAfterAuthChange } from "../../navigation/routeAfterAuth";
 import { useSession } from "../../../app/providers/SessionProvider";
+import { formatOtaTimestamp } from "../../../utils/otaDebug";
 import {
   updateUserProfile,
   uploadUserPhoto,
@@ -111,6 +113,7 @@ export default function Profile() {
   const { uid, profile, isEmployer, isWorker, approvalStatus } = useSession();
   const isApproved = approvalStatus === "approved";
   const confirm = useConfirm();
+  const otaTimestamp = formatOtaTimestamp(Updates.createdAt);
 
   const initial = useMemo(() => {
     // firstName/lastName are the source of truth — prefer them. Only fall back
@@ -1281,6 +1284,11 @@ export default function Profile() {
                     {deletingAccount ? "Deleting..." : "Delete account"}
                   </Text>
                 </Pressable>
+
+                <Text style={styles.otaDebugText}>
+                  Connected: {connectedFirebaseProjectId}
+                  {otaTimestamp ? ` · Last OTA update: ${otaTimestamp} NZ` : ""}
+                </Text>
               </View>
             </>
           ) : null}
@@ -1477,5 +1485,13 @@ const styles = StyleSheet.create({
     color: "#B91C1C",
     fontSize: 15,
     fontWeight: "600",
+  },
+
+  otaDebugText: {
+    color: "#C9C9C9",
+    fontSize: 10,
+    fontFamily: "Inter",
+    textAlign: "center",
+    marginTop: 12,
   },
 });
