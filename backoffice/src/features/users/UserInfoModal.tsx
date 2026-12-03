@@ -1,4 +1,5 @@
 import React from "react";
+import { displayName } from "./users.service";
 
 type Skill = {
   id: string;
@@ -8,6 +9,8 @@ type Skill = {
 type UserInfoModalProps = {
   user: {
     fullName?: string;
+    firstName?: string;
+    lastName?: string;
     email?: string;
     role?: string;
     approvalStatus?: string;
@@ -48,7 +51,7 @@ export default function UserInfoModal({ user, skillsMap, onClose }: UserInfoModa
       <div className="card modalCard">
         <div className="cardBody">
           <div className="row rowBetween">
-            <div className="fw900 fs16">{user.fullName || "Unnamed"}</div>
+            <div className="fw900 fs16">{displayName(user) || "Unnamed"}</div>
             <button className="btn" onClick={onClose}>Close</button>
           </div>
 

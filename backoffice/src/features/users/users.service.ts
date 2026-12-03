@@ -90,6 +90,22 @@ const REQUIRES_VISA_DOC_OPTIONS = [
 ];
 
 /**
+ * A name to show for this user, falling back to firstName+lastName when
+ * fullName is missing or blank. fullName is only ever written by the
+ * email/password signup flow and by the mobile app's own profile save — a
+ * worker who signed up with Apple/Google and hasn't saved their profile since
+ * has firstName/lastName but no fullName at all, which otherwise showed as
+ * "Unnamed worker" here even though their name was right there on the record
+ * (and in the First name / Last name fields below it).
+ */
+export function displayName(u: Pick<UserRow, "fullName" | "firstName" | "lastName">): string {
+  if (u.fullName?.trim()) return u.fullName.trim();
+  return [u.firstName, u.lastName]
+    .filter((part) => part?.trim())
+    .join(" ");
+}
+
+/**
  * Objectively checks whether a worker's profile has every field QuickCrew needs
  * before approving them — computed here in Backoffice rather than trusted from the
  * mobile app's profileStatus flag. The mobile app no longer blocks its "Submit for

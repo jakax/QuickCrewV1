@@ -6,6 +6,7 @@ import {
   isWorkerProfileComplete,
   markUserReviewed,
   markUserNeedsReview,
+  displayName,
   UserRow,
 } from "./users.service";
 import { useAuth } from "../../providers/AuthProvider";
@@ -73,7 +74,7 @@ export default function UsersApprovalsScreen() {
     const search = q.trim().toLowerCase();
     if (!search) return items;
     return items.filter((u) =>
-      (u.fullName || "").toLowerCase().includes(search) ||
+      displayName(u).toLowerCase().includes(search) ||
       (u.email || "").toLowerCase().includes(search)
     );
   }, [items, q]);
@@ -257,7 +258,7 @@ export default function UsersApprovalsScreen() {
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <div className="fw900">{u.fullName || "Unnamed worker"}</div>
+                  <div className="fw900">{displayName(u) || "Unnamed worker"}</div>
                   {/* Yellow dot — profile complete and not yet marked reviewed */}
                   {showDot && (
                     <span
@@ -297,7 +298,7 @@ export default function UsersApprovalsScreen() {
             <>
               <div className="row">
                 <div>
-                  <div className="fw900">{selected.fullName || "Unnamed worker"}</div>
+                  <div className="fw900">{displayName(selected) || "Unnamed worker"}</div>
                   <div className="muted mt6">{selected.email || selected.id}</div>
                 </div>
                 <div className="row gap10">
@@ -328,7 +329,7 @@ export default function UsersApprovalsScreen() {
                     <div style={{ marginBottom: 16, textAlign: "center" }}>
                       <img
                         src={selectedAny.photo.url}
-                        alt={selected.fullName || "Worker photo"}
+                        alt={displayName(selected) || "Worker photo"}
                         referrerPolicy="no-referrer"
                         style={{ width: 80, height: 80, borderRadius: "50%", objectFit: "cover", border: "2px solid #e5e7eb" }}
                       />

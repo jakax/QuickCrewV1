@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../providers/AuthProvider";
-import { ApprovalStatus, listWorkersByStatus, setWorkerStatus, UserRow } from "./users.service";
+import { ApprovalStatus, listWorkersByStatus, setWorkerStatus, displayName, UserRow } from "./users.service";
 import { usePrompt } from "../../providers/PromptProvider";
 import { listSkillsCatalog } from "../../services/skillsCatalog.service";
 import UserInfoModal from "./UserInfoModal";
@@ -103,7 +103,7 @@ export default function WorkersScreen() {
     if (!term) return items;
 
     return items.filter((u) => {
-      const name = String(u.fullName || "").toLowerCase();
+      const name = displayName(u).toLowerCase();
       const email = String(u.email || "").toLowerCase();
       const id = String(u.id || "").toLowerCase();
       return name.includes(term) || email.includes(term) || id.includes(term);
@@ -224,7 +224,7 @@ export default function WorkersScreen() {
 
                   return (
                     <tr key={u.id}>
-                      <td className="fw900">{u.fullName || "Unnamed"}</td>
+                      <td className="fw900">{displayName(u) || "Unnamed"}</td>
                       <td className="muted fw800">{u.email || u.id}</td>
 
                       <td>
